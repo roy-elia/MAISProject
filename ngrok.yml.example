@@ -1,5 +1,5 @@
 version: "2"
-authtoken: ***REMOVED***
+authtoken: <your-ngrok-authtoken>
 tunnels:
   frontend:
     addr: 3000
