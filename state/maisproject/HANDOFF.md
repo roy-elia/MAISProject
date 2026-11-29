@@ -1,10 +1,10 @@
 # MAISProject handoff
 
-Last updated: 2026-11-27. Branch: `feat/regressor-retrain-prep`, pull request 12.
+Last updated: 2026-11-28. Pull requests 12 and 13 are merged.
 
 ## Goal and status
 
-Retrain the year regressor. Code is prepared; **no training has been run** with it.
+Retrain the year regressor. The trial run passed; **the full run has not been run**.
 
 ## Why
 
@@ -42,15 +42,27 @@ so serving and label scaling are not the cause.
   6 minutes on a laptop. This is the figure the full run has to beat.
 - Not verified: training `roberta-base`, GPU memory, run time, a real multi-GPU run.
 
+## Trial run (2026-11-28, Colab T4, 100,700 rows, 2 epochs, 13 min training)
+
+- Validation MAE 3.20. Test MAE 3.24 against 3.79 for the TF-IDF baseline fitted
+  on the same rows: gate passed. Highest test score 16.35 (about 2022).
+- The script first reported test MAE 5.54 and failed the gate. With
+  `group_by_length`, `Trainer.predict` regroups rows by length and does not put
+  them back, so scores were matched to the wrong comments (examples too).
+  Fixed with `predict_in_order`; the saved trial model was re-scored in order.
+  Tests had missed it because the stand-in models gave nearly identical scores.
+- The trial model exists only in that Colab session.
+
 ## Next step
 
-Owner: review and merge pull request 12, then run the trial and full run on a GPU
+Merge the `predict_in_order` fix, then do the full run
 (`backend/README.md`, "Regression Model"). Deploy only if `metrics.json` has
 `passes_gate: true` on the full run.
 
 ## Open points
 
-- Compute and time figures are estimates (full run: 3-6 h on one T4).
+- Full run estimate from the trial's speed: about 2.5-3 h on one T4. Free Colab
+  showed a session limit of up to about 4 h.
 - For `--resume` to help, `output/` must outlive the notebook.
 - The CSVs hold only each month's first 20,000 comments (minutes of data in
   recent years). Resampling the raw dumps (2.23 TB compressed) is a separate
