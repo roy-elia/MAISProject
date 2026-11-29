@@ -1,11 +1,11 @@
 # MAISProject handoff
 
-Last updated: 2026-11-29. Pull requests 12, 13 and 14 are merged.
+Last updated: 2026-11-29. Pull requests 12 to 15 are merged.
 
 ## Goal and status
 
 Retrain the year regressor. The full run passed the gate. Its weights replace
-the served ones on branch `feat/serve-retrained-regressor`.
+the served ones (pull request 15, merged 2026-11-29).
 
 ## Why
 
@@ -64,14 +64,31 @@ so serving and label scaling are not the cause.
 - Saved in the owner's Google Drive, `mais-retrain/full/`: `metrics.json`,
   `final/` (499 MB), `fp16/` (249 MB).
 
+## Live (2026-11-29)
+
+- The API serves the new model (commit `a078d8a`), checked at 13:53 EST.
+- 95 test comments: all answered, within 0.008 years of the same weights run
+  locally, average error 3.09. Median response 2.2 s, slowest 14.2 s.
+- The website's `/api/predict` route returned the same three example answers.
+
+## Deploying
+
+- Merging does **not** update the API. In Render, open `MAISProject` and use
+  **Manual Deploy → Deploy latest commit** (about 10 minutes on 2026-11-29).
+  Auto-Deploy reads "On Commit" but started nothing for pull requests 10 to 15's
+  merges; the cause is not known.
+- Vercel deploys the frontend on merge.
+
 ## Next step
 
-Owner merges the model pull request. After the API redeploys, check the live
-predictions, then update the regression figures on the website and in the READMEs
-to match `metrics.json`.
+None. Pull request 16 updates the website and docs to the new model's figures.
+The open points below are the owner's decisions.
 
 ## Open points
 
+- The chart images in `frontend/public/` do not come from this model (or the old
+  one). The live page does not show them. Redrawing or removing them is the
+  owner's decision.
 - `reddit_year_model_regressor/checkpoint-456` and `checkpoint-684` belong to the
   old model (about 1 GB in Git LFS). Removing them is the owner's decision.
 - The CSVs hold only each month's first 20,000 comments (minutes of data in
