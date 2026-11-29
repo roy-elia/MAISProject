@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2025-11-26
+last_updated: 2026-11-29
 source_of_truth: local
 tags: []
 ---
@@ -53,7 +53,6 @@ Visit http://localhost:3000.
 | --- | --- |
 | `/predict` returns 500 | Check backend logs; usually means model weights are missing or the path is incorrect. |
 | Frontend shows placeholder predictions | Ensure FastAPI is running on port 8000 and `NEXT_PUBLIC_API_URL` is set. |
-| All predictions say 2016 | Backend is loading the regression model. Drop the classifier weights in `backend/models/reddit_year_model/` and restart. |
 | Images missing in Visualizations | Place PNGs in `frontend/public/` with the expected filenames. |
 
 You're ready to demo! Keep `docs/testing-checklist.md` nearby to verify everything before showtime.
