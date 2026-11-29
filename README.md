@@ -1,55 +1,48 @@
 
 # Modeling Linguistic Change Over Time on Reddit
 
-Transformer-based NLP models that estimate **when a Reddit comment was written using only its text**.  
-We analyze **18 years of linguistic drift (2006 → 2024)** and present the results through a **production-style web application** built with **Next.js (frontend)** and **FastAPI (backend)**.
+Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from its text alone**, with a Next.js frontend and a FastAPI backend. Team project for the McGill MAIS Machine Learning Bootcamp (Fall 2025).
 
-This project was developed for the **MAIS Machine Learning Bootcamp (Fall 2025)** and focuses on **language evolution, temporal generalization, and real-world ML deployment**.
-
-
+**Live demo: https://mais-frontend-psi.vercel.app/**
 
 ## Live Deployment
 
-The project is deployed online using a **modern split-stack architecture**, mirroring real-world ML systems.
+- Frontend (Vercel): https://mais-frontend-psi.vercel.app/
+- Backend API (Render): https://maisproject.onrender.com
 
-**Frontend (Vercel)**  
-https://mais-frontend-psi.vercel.app/
+The frontend sends a comment to the backend, which runs a fine-tuned RoBERTa model and returns a predicted year. The backend runs on a free Render instance and can take a while to answer the first request after idling (cold start).
 
-**Backend API (Render)**  
-https://maisproject.onrender.com
+## Results
 
-The frontend sends user-submitted Reddit-style comments to the backend API, which performs inference using fine-tuned transformer models and returns a predicted year (or time bin).
+| Model | Task | Result |
+|---|---|---|
+| RoBERTa-base classifier | Binary: 2008-2010 vs 2020-2022 | 85.3% accuracy, 87.3% precision, 85.5% F1 |
+| RoBERTa-base regressor (used in the live demo) | Predict the exact year (2006-2024) | Test MAE 4.4 years, RMSE 5.2 (228 comments); an always-guess-2015 baseline gets MAE 4.7, RMSE 5.5 |
 
-*Note:* The backend may take a few seconds to respond on the first request due to Render cold starts.
+The 85.3% figure applies only to the two-era classifier. It is not year-level accuracy. The year regressor beats the constant baseline by a modest margin (4.4 vs 4.7 years), so predictions for a single comment are rough. Final classifier settings: 3 epochs, learning rate 2e-5.
 
+Earlier experiments with more bins did worse: about 60% for 3 bins and about 53% for 4 bins (see `docs/` for notes).
 
+![Confusion matrix, 2008-2010 vs 2020-2022](frontend/public/confusion-matrix.png)
 
-## Snapshot
+The committed confusion matrix covers 1,000 comments (419 and 425 correct, 81 and 75 wrong), which works out to 84.4%. The 85.3% above is the figure reported by the original training run.
 
-- **85.3% accuracy** using a **RoBERTa-base 2-bin classifier** (2008–2010 vs 2020–2022)
-- **Regression model (live demo)**: test-split MAE 4.4 years, RMSE 5.2 (228 comments); always guessing 2015 gives 4.7 and 5.5
-- **Next.js frontend** for visualization and interaction
-- **FastAPI backend** for inference
-- **Visualizations and storytelling assets** ready for a project fair or demo booth
-
-
+![Regression error distribution (MAE about 4.4 years)](frontend/public/error-distribution.png)
 
 ## Architecture
 
 | Layer | Stack | Notes |
 |------|------|------|
-| Frontend | Next.js 14, Tailwind, shadcn/ui | `frontend/` contains the entire site (hero, methodology, demo, visualizations) |
-| Backend | FastAPI, Uvicorn | `backend/api/main.py` exposes `/predict`, prioritizing classification and falling back to regression |
-| Models | Hugging Face Transformers | `reddit_year_model` (2-bin classifier) and `reddit_year_model_regressor` (exact year) |
-| Training | Python + PyTorch | Training scripts in `backend/training/` |
-| Assets | Static PNG / SVG | Stored in `frontend/public/` |
-
-
+| Frontend | Next.js 14, Tailwind, shadcn/ui | `frontend/` holds the site (hero, methodology, demo, visualizations) |
+| Backend | FastAPI, Uvicorn | `backend/api/main.py` exposes `/predict`; the deployed service loads the regression model |
+| Models | Hugging Face Transformers, PyTorch | `reddit_year_model` (2-bin classifier) and `reddit_year_model_regressor` (exact year) |
+| Training | Python + PyTorch | Scripts in `backend/training/` |
+| Assets | Static PNG / SVG | `frontend/public/` |
 
 ## Repository Layout
 
 ```
-MAIS202-project/
+MAISProject/
 |
 |-- backend/                       Backend API and ML models
 |   |-- api/                       FastAPI server
@@ -94,26 +87,16 @@ See `backend/README.md` and `frontend/README.md` for detailed setup instructions
 
 
 
-### 2. Provide Model Weights
+### 2. Get Model Weights
 
-To enable inference, trained model weights must be added to the backend.
+Weights are stored with **Git LFS**. Install Git LFS, then fetch them from the repo root:
 
-**Classifier (preferred demo experience)**  
-Place all Hugging Face model files (`config.json`, tokenizer files, `model.safetensors`, etc.) inside:
-```
-backend/models/reddit_year_model/
-```
-
-**Regression fallback (optional)**  
-Keep the following directory available so the `/predict` endpoint remains functional even if classifier weights are missing:
-```
-backend/models/reddit_year_model_regressor/
+```bash
+git lfs install
+git lfs pull
 ```
 
-For detailed instructions, see:  
-`docs/copy-model-files.md`
-
-
+This downloads the regressor in `backend/models/reddit_year_model_regressor/` (and its fp16 export used by the deployed backend). Without it you only get small pointer files and the API cannot load a model. The classifier's `model.safetensors` is not in the repository, so to use the 2-bin classifier, train it with `backend/training/train_classifier.py` (or `scripts/train_all.sh`) and place the output in `backend/models/reddit_year_model/`. See `docs/copy-model-files.md`.
 
 ### 3. Start Services
 
@@ -156,43 +139,27 @@ http://localhost:3000
 
 
 
-## Results
+## Team
 
-| Model Type | # Bins | Accuracy | Comments |
-|-----------|--------|----------|----------|
-| Linear Regression | — | MSE ≈ 19 | Too slow and data-hungry |
-| Multi-class Classifier | 2 | ~85% | Best balance of speed and accuracy |
-| Multi-class Classifier | 3 | ~60% | Needs more epochs |
-| Multi-class Classifier | 4 | ~53% | Needs more data |
+Built as a team project by four members of the McGill MAIS Machine Learning Bootcamp, Fall 2025:
+Marco Lipari, Andrew Tomajian, James Wnek, Roy Elia.
 
+### My role
 
+<!-- TODO(Roy): describe the parts you built -->
 
-## Final Model
+## Limitations
 
-- **Architecture:** RoBERTa-base  
-- **Task:** 2-bin classification (2008–2010 vs 2020–2022)  
-- **Epochs:** 3  
-- **Learning rate:** 2e-5  
-- **Accuracy:** 85.3%  
-- **Precision:** 87.3%  
-- **F1 score:** 85.5%  
+- The live backend runs on a free Render instance: expect cold-start delays.
+- Git LFS weights are only present if you run `git lfs pull`; the classifier weights are not included.
+- Reddit data is used under Reddit's own terms. The raw dataset is referenced via the torrent in `data/`; check those terms before reuse.
+- There are no automated tests. Manual checks are in `docs/testing-checklist.md`.
+- The year regressor is only modestly better than a constant baseline (MAE 4.4 vs 4.7 years), and the headline accuracy is for a two-era task.
 
+## License
 
-
-## Project Purpose
-
-This project demonstrates that **language alone contains strong temporal signals**.
-
-By modeling linguistic drift, we show how NLP systems can:
-- Detect cultural and slang evolution
-- Reveal temporal bias in language models
-- Motivate retraining strategies for long-lived NLP systems
-
-
+Not yet chosen; contact the team before reuse.
 
 ## Contact
 
-For questions, feedback, or collaboration inquiries, please reach out to:
-
-**roy.elia@mail.mcgill.ca**
-
+GitHub: https://github.com/roy-elia
