@@ -144,6 +144,21 @@ def build_trainer(model, tokenizer, args, train_dataset, eval_dataset, max_index
     )
 
 
+def predict_in_order(trainer: Trainer, dataset) -> np.ndarray:
+    """
+    Predict `dataset` and return one score per row, in the dataset's own order.
+
+    With group_by_length the Trainer also regroups rows when predicting and does
+    not put them back, so each score would be compared with another comment.
+    """
+    grouped = trainer.args.group_by_length
+    trainer.args.group_by_length = False
+    try:
+        return trainer.predict(dataset).predictions.reshape(-1)
+    finally:
+        trainer.args.group_by_length = grouped
+
+
 def tfidf_baseline(train_df, test_df, max_index: int) -> np.ndarray:
     """
     Predict the test years with word and character TF-IDF plus ridge regression.
@@ -266,11 +281,11 @@ def main(argv=None) -> None:
     export_fp16(final_dir, os.path.join(args.output_dir, "fp16"))
 
     print("Evaluating on the test months...")
-    raw = trainer.predict(test_data).predictions.reshape(-1)
+    raw = predict_in_order(trainer, test_data)
     report = evaluation_report(test_df, raw, train_mean, max_index)
 
     examples = build_dataset(pd.DataFrame({"body": EXAMPLES, "label": 0}), tokenizer, args.max_length)
-    example_preds = trainer.predict(examples).predictions.reshape(-1)
+    example_preds = predict_in_order(trainer, examples)
 
     passed = passes_gate(report["mae"], baseline_mae)
     metrics = {
