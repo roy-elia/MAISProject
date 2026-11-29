@@ -12,7 +12,7 @@ const experiments = [
   { title: "2-bin classifier", value: "85%", comment: "Chosen for demo" },
   { title: "3-bin classifier", value: "≈60%", comment: "Needs longer training" },
   { title: "4-bin classifier", value: "≈53%", comment: "Sparse data" },
-  { title: "Regression", value: "MAE 4.4y", comment: "Always-on fallback" },
+  { title: "Regression", value: "MAE 3.1y", comment: "Always-on fallback" },
 ]
 
 const insights = [
@@ -67,7 +67,7 @@ export function Results() {
 
             <p className="text-sm text-muted-foreground leading-relaxed">
               Final takeaway: <span className="text-foreground font-semibold">85.3% accuracy</span> with confident predictions
-              and interpretable outputs for the fair. Regression (MAE ≈ 4.4 years) is always ready for exact-year analysis or
+              and interpretable outputs for the fair. Regression (MAE ≈ 3.1 years) is always ready for exact-year analysis or
               fallback scenarios.
             </p>
           </div>

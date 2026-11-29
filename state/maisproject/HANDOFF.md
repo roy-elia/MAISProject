@@ -1,11 +1,11 @@
 # MAISProject handoff
 
-Last updated: 2026-11-29. Pull requests 12, 13 and 14 are merged.
+Last updated: 2026-11-29. Pull requests 12 to 15 are merged.
 
 ## Goal and status
 
 Retrain the year regressor. The full run passed the gate. Its weights replace
-the served ones on branch `feat/serve-retrained-regressor`.
+the served ones (pull request 15, merged 2026-11-29).
 
 ## Why
 
@@ -66,12 +66,14 @@ so serving and label scaling are not the cause.
 
 ## Next step
 
-Owner merges the model pull request. After the API redeploys, check the live
-predictions, then update the regression figures on the website and in the READMEs
-to match `metrics.json`.
+Check the live predictions once the API has redeployed. The website and README
+figures are updated on branch `fix/retrained-model-figures`.
 
 ## Open points
 
+- The chart images in `frontend/public/` do not come from this model (or the old
+  one). The live page does not show them. Redrawing or removing them is the
+  owner's decision.
 - `reddit_year_model_regressor/checkpoint-456` and `checkpoint-684` belong to the
   old model (about 1 GB in Git LFS). Removing them is the owner's decision.
 - The CSVs hold only each month's first 20,000 comments (minutes of data in
