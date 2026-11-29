@@ -64,10 +64,25 @@ so serving and label scaling are not the cause.
 - Saved in the owner's Google Drive, `mais-retrain/full/`: `metrics.json`,
   `final/` (499 MB), `fp16/` (249 MB).
 
+## Live (2026-11-29)
+
+- The API serves the new model (commit `a078d8a`), checked at 13:53 EST.
+- 95 test comments: all answered, within 0.008 years of the same weights run
+  locally, average error 3.09. Median response 2.2 s, slowest 14.2 s.
+- The website's `/api/predict` route returned the same three example answers.
+
+## Deploying
+
+- Merging does **not** update the API. In Render, open `MAISProject` and use
+  **Manual Deploy → Deploy latest commit** (about 10 minutes on 2026-11-29).
+  Auto-Deploy reads "On Commit" but started nothing for pull requests 10 to 15's
+  merges; the cause is not known.
+- Vercel deploys the frontend on merge.
+
 ## Next step
 
-Check the live predictions once the API has redeployed. The website and README
-figures are updated on branch `fix/retrained-model-figures`.
+None. Pull request 16 updates the website and docs to the new model's figures.
+The open points below are the owner's decisions.
 
 ## Open points
 
