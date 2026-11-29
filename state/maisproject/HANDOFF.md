@@ -1,14 +1,15 @@
 # MAISProject handoff
 
-Last updated: 2026-11-28. Pull requests 12 and 13 are merged.
+Last updated: 2026-11-29. Pull requests 12, 13 and 14 are merged.
 
 ## Goal and status
 
-Retrain the year regressor. The trial run passed; **the full run has not been run**.
+Retrain the year regressor. The full run passed the gate. Its weights replace
+the served ones on branch `feat/serve-retrained-regressor`.
 
 ## Why
 
-The served regressor was trained on 2,280 comments (the first 10 rows of each
+The old regressor was trained on 2,280 comments (the first 10 rows of each
 monthly CSV, `max_samples_per_month=10`) for 3 epochs. Validation MAE 4.27 years,
 R² 0.15. In 418 live predictions on 2026-11-27 none exceeded 10.34, so no year
 after 2016 was shown. The live API reproduced the checkpoint's validation scores,
@@ -53,17 +54,26 @@ so serving and label scaling are not the cause.
   Tests had missed it because the stand-in models gave nearly identical scores.
 - The trial model exists only in that Colab session.
 
+## Full run (2026-11-29, Colab T4, commit cdf225c)
+
+- 760,000 train rows, 2 epochs (not 3, to fit the session limit), about 2 h.
+- Test MAE 3.08 against 3.61 for TF-IDF and 4.74 for a constant guess: gate
+  passed. RMSE 4.02, R² 0.46, within 2 years 43%.
+- Weakest on 2023 (MAE 4.21) and 2024 (4.78). Highest test score 17.11, which
+  rounds to 2023.
+- Saved in the owner's Google Drive, `mais-retrain/full/`: `metrics.json`,
+  `final/` (499 MB), `fp16/` (249 MB).
+
 ## Next step
 
-Merge the `predict_in_order` fix, then do the full run
-(`backend/README.md`, "Regression Model"). Deploy only if `metrics.json` has
-`passes_gate: true` on the full run.
+Owner merges the model pull request. After the API redeploys, check the live
+predictions, then update the regression figures on the website and in the READMEs
+to match `metrics.json`.
 
 ## Open points
 
-- Full run estimate from the trial's speed: about 2.5-3 h on one T4. Free Colab
-  showed a session limit of up to about 4 h.
-- For `--resume` to help, `output/` must outlive the notebook.
+- `reddit_year_model_regressor/checkpoint-456` and `checkpoint-684` belong to the
+  old model (about 1 GB in Git LFS). Removing them is the owner's decision.
 - The CSVs hold only each month's first 20,000 comments (minutes of data in
   recent years). Resampling the raw dumps (2.23 TB compressed) is a separate
   decision.
