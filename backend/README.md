@@ -4,7 +4,7 @@ FastAPI backend for predicting Reddit comment years using transformer models.
 
 ## Overview
 
-The backend provides a REST API endpoint (`/predict`) that uses a RoBERTa-base model to classify Reddit comments into time periods. It prioritizes a 2-bin classifier (2008-2010 vs 2020-2022) and falls back to a regression model if the classifier is unavailable.
+The backend provides a REST API endpoint (`/predict`) that uses a fine-tuned RoBERTa-base regression model to predict the year (2006-2024) a Reddit comment was written.
 
 ## Structure
 
@@ -52,11 +52,8 @@ pip install -r requirements.txt
 
 Place your trained model files in the appropriate directories:
 
-- **2-bin Classifier** (primary): `backend/models/reddit_year_model/`
+The API loads one regression model: `backend/models/reddit_year_model_regressor_fp16/` by default, or the folder in `MODEL_PATH_REGRESSION`.
   - Required: `model.safetensors`, `config.json`, `tokenizer.json`, `vocab.json`, etc.
-  
-- **Regression Model** (fallback): `backend/models/reddit_year_model_regressor/`
-  - Same structure as above
 
 See [../docs/copy-model-files.md](../docs/copy-model-files.md) for detailed instructions.
 
@@ -115,9 +112,6 @@ Health check endpoint.
 
 ## Environment Variables
 
-- `MODEL_PATH_CLASSIFICATION` (default: `./backend/models/reddit_year_model`)
-  - Path to the 2-bin classifier model directory
-  
 - `MODEL_PATH_REGRESSION` (default: `./backend/models/reddit_year_model_regressor_fp16`, a half-precision copy of `reddit_year_model_regressor` that fits a 512 MB host)
   - Path to the regression model directory
 
@@ -199,15 +193,11 @@ python -m backend.training.train_classifier \
 
 ## Model Loading Strategy
 
-The backend uses a **lazy loading** approach with automatic fallback:
+The backend loads the regression model once, at startup, from `MODEL_PATH_REGRESSION` (default `./backend/models/reddit_year_model_regressor_fp16`). There is no classifier and no fallback. If the model is missing or fails to load, prediction endpoints return 503.
 
-1. **Primary Model**: On first request, attempts to load the 2-bin classifier from `./backend/models/reddit_year_model/`
-2. **Fallback Model**: If classifier weights are missing, automatically falls back to the regression model in `./backend/models/reddit_year_model_regressor/`
-3. **Caching**: Once loaded, the model stays in memory for subsequent requests
-
-Check the startup logs to see which model was loaded:
+Check the startup log:
 ```
-Loaded 2-bin classifier model from ./backend/models/reddit_year_model
+✅ Loaded regression model from ./backend/models/reddit_year_model_regressor_fp16
 ```
 
 ## Generating Visualizations
@@ -260,8 +250,7 @@ curl -X POST http://localhost:8000/predict \
 - Verify the model architecture matches the config.json
 
 **Predictions always return the same value?**
-- The backend may be using the regression fallback model
-- Ensure classifier weights are in `./backend/models/reddit_year_model/`
+- Check that `MODEL_PATH_REGRESSION` points to the trained regressor
 - Restart the API server after adding model files
 
 ## Dependencies
