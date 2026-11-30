@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 source_of_truth: local
 tags: []
 ---
@@ -16,15 +16,15 @@ This playbook walks through everything needed to run the live Reddit language dr
 4. Confirm `.env` (or shell) contains `NEXT_PUBLIC_API_URL=http://localhost:8000`
 
 ## 2. Ensure model weights exist
-- Preferred experience: classifier weights inside `backend/models/reddit_year_model/` (config, tokenizer, `model.safetensors`).
-- Regression fallback: keep `backend/models/reddit_year_model_regressor/` around so predictions still work if classifier weights are missing.
+- The API serves the regression model only, from `backend/models/reddit_year_model_regressor_fp16/` by default.
+- Set `MODEL_PATH_REGRESSION` to serve a copy from another folder.
 
 ## 3. Start services
 ### Backend
 ```bash
 uvicorn backend.api.main:app --reload --host 0.0.0.0 --port 8000
 ```
-Watch the logs—on startup the API will say whether it loaded the classifier or fell back to regression.
+On startup the log should say it loaded the regression model, and from which folder.
 
 ### Frontend
 ```bash
@@ -34,14 +34,13 @@ NEXT_PUBLIC_API_URL="http://localhost:8000" npm run dev
 Visit http://localhost:3000.
 
 ## 4. Demo flow
-1. **Hero → Overview**: mention the 85% accuracy, 2-bin classifier, and regression fallback tags.
-2. **Dataset / Methodology**: highlight the sampling strategy, RoBERTa fine-tuning, and FastAPI serving card.
+1. **Hero → Overview**: introduce the question, dating a comment from its language.
+2. **Dataset / Methodology**: highlight the sampling strategy, RoBERTa fine-tuning and FastAPI serving. Say that the live demo runs the regression model; the classifier results come from testing.
 3. **Interactive Demo**:
-   - Type a recent-style sentence (`"no cap this meme is wild fr"`) and show it predicts 2020-2022.
-   - Type an older-style sentence (`"Anyone else using IRC on XP?"`) to show 2008-2010.
-   - Point to the confidence bars below the prediction.
-4. **Visualizations**: walk through the confusion matrix and prediction vs actual plots if the PNGs are present. Note that placeholders appear if images are missing.
-5. **Conclusion**: reiterate that the regression fallback ensures the endpoint is always live and outline next steps.
+   - Wait for the server status to show ready.
+   - Pick an example comment, or type one, and show the predicted year between 2006 and 2024.
+   - Point to the typical error range under the result. Short and recent comments are harder to date.
+4. **Conclusion**: outline next steps.
 
 ## 5. Reset between attendees
 - Clear the textarea in the demo section.
@@ -52,7 +51,6 @@ Visit http://localhost:3000.
 | Issue | Fix |
 | --- | --- |
 | `/predict` returns 500 | Check backend logs; usually means model weights are missing or the path is incorrect. |
-| Frontend shows placeholder predictions | Ensure FastAPI is running on port 8000 and `NEXT_PUBLIC_API_URL` is set. |
-| Images missing in Visualizations | Place PNGs in `frontend/public/` with the expected filenames. |
+| Frontend says the model server is still starting | Ensure FastAPI is running on port 8000 and `NEXT_PUBLIC_API_URL` is set. |
 
 You're ready to demo! Keep `docs/testing-checklist.md` nearby to verify everything before showtime.
