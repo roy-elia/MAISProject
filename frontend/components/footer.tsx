@@ -12,7 +12,10 @@ export function Footer() {
     <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border bg-secondary/30">
       <div className="max-w-5xl mx-auto">
         <div className="text-center space-y-4">
-          <h3 className="text-2xl font-bold">Modeling Linguistic Change Over Time on Reddit</h3>
+          <h3 className="text-2xl font-bold tracking-[-0.02em]">
+            Chrono<span className="text-accent">lex</span>
+          </h3>
+          <p className="text-muted-foreground">Modeling linguistic change over time on Reddit</p>
           <p className="text-muted-foreground">
             <span className="text-foreground">MAIS Machine Learning Bootcamp Fall 2025</span>
           </p>

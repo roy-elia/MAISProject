@@ -9,32 +9,16 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 // <CHANGE> Updated metadata for ML project
 export const metadata: Metadata = {
-  title: "Modeling Linguistic Change Over Time on Reddit",
-  description: "A machine learning project analyzing how Reddit language evolved from 2005–2022 using NLP models",
+  title: "Chronolex: guess the year a Reddit comment was written",
+  description:
+    "Chronolex is a RoBERTa model that estimates when a Reddit comment was written, from 2006 to 2024, using only its wording.",
   generator: "v0.app",
   icons: {
     icon: [
-      {
-        url: "/favicon.ico",
-      },
-      {
-        url: "/favicon-32x32.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
-      {
-        url: "/favicon-16x16.png",
-        sizes: "16x16",
-        type: "image/png",
-      },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [
-      {
-        url: "/apple-touch-icon.png",
-        sizes: "180x180",
-        type: "image/png",
-      },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 }
 

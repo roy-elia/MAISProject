@@ -5,7 +5,7 @@ last_updated: 2026-11-30
 source_of_truth: local
 tags: [architecture]
 ---
-# MAISProject architecture
+# Chronolex architecture
 
 How the code fits together, written from a static reading of `main` on 2026-11-30. Nothing was built or run. Weights and datasets were listed but not downloaded. Update this file in place when a component, data flow or invariant changes.
 

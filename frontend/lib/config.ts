@@ -5,7 +5,7 @@
 
 export const GITHUB_CONFIG = {
   // Your main GitHub repository URL (without trailing slash)
-  repository: "https://github.com/roy-elia/MAISProject",
+  repository: "https://github.com/roy-elia/chronolex",
   
   // Branch name (usually 'main' or 'master')
   branch: "main",
