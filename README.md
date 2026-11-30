@@ -145,9 +145,7 @@ http://localhost:3000
 Built as a team project by four members of the McGill MAIS Machine Learning Bootcamp, Fall 2025:
 Marco Lipari, Andrew Tomajian, James Wnek, Roy Elia.
 
-### My role
-
-<!-- TODO(Roy): describe the parts you built -->
+<!-- TODO(Roy): add a "### My role" section here describing the parts you built. -->
 
 ## Limitations
 
