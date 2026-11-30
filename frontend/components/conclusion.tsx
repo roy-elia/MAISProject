@@ -38,7 +38,7 @@ export function Conclusion() {
                 <ul className="space-y-2">
                   <li>• Balanced sampling keeps eras equally represented</li>
                   <li>• Class probabilities make the experience explainable</li>
-                  <li>• Regression fallback ensures `/predict` never breaks</li>
+                  <li>• Regression predicts an exact year and runs the live demo</li>
                 </ul>
               </div>
               <div className="p-4 rounded-2xl bg-secondary/40 border border-border/60">

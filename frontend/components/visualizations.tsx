@@ -38,7 +38,7 @@ const vizCards = [
   },
   {
     title: "Prediction vs Actual",
-    caption: "Regression fallback predictions across 2006-2024.",
+    caption: "Regression predictions across 2006-2024.",
     file: "/prediction-vs-actual.png",
   },
   {

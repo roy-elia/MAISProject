@@ -12,13 +12,13 @@ const experiments = [
   { title: "2-bin classifier", value: "85%", comment: "Chosen for demo" },
   { title: "3-bin classifier", value: "≈60%", comment: "Needs longer training" },
   { title: "4-bin classifier", value: "≈53%", comment: "Sparse data" },
-  { title: "Regression", value: "MAE 3.1y", comment: "Always-on fallback" },
+  { title: "Regression", value: "MAE 3.1y", comment: "Runs the live demo" },
 ]
 
 const insights = [
   "RoBERTa detects cultural drift: finance-heavy jargon and minimal emoji usage indicates 2008–2010, while slang + emoji sprawl signals 2020–2022.",
   "Confidence rarely sits near 50/50. The model usually reports >70% confidence for one era, making the demo feel decisive.",
-  "FastAPI falls back to the regression head whenever classifier weights are missing, so `/predict` always responds.",
+  "FastAPI loads only the regression model. If its weights are missing, `/predict` returns 503 instead of a prediction.",
 ]
 
 export function Results() {
@@ -67,8 +67,8 @@ export function Results() {
 
             <p className="text-sm text-muted-foreground leading-relaxed">
               Final takeaway: <span className="text-foreground font-semibold">85.3% accuracy</span> with confident predictions
-              and interpretable outputs for the fair. Regression (MAE ≈ 3.1 years) is always ready for exact-year analysis or
-              fallback scenarios.
+              and interpretable outputs for the fair. The regression model (MAE ≈ 3.1 years) runs the live demo
+              and predicts an exact year.
             </p>
           </div>
         </Card>
