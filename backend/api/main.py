@@ -2,14 +2,16 @@
 FastAPI backend for Reddit Year Prediction Web Demo.
 """
 
+import json
 import os
 import sys
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 # Add backend directory to path
 sys.path.append(str(Path(__file__).parent.parent))
@@ -33,6 +35,15 @@ app.add_middleware(
 
 # Global predictor instance
 predictor: Optional[YearPredictor] = None
+
+# /predict/batch limits. The free instance runs one inference at a time, so an
+# unbounded batch could hold it for minutes. The model reads 256 tokens at most,
+# so longer texts only cost tokenizer time.
+MAX_BATCH_ITEMS = 10
+MAX_TEXT_CHARS = 5000
+# Worst case for a valid body: every character escaped as \uXXXX (6 bytes), plus JSON punctuation.
+MAX_BATCH_BYTES = MAX_BATCH_ITEMS * (MAX_TEXT_CHARS * 6 + 4) + 2
+_batch_texts = TypeAdapter(list[str])
 
 
 class PredictionRequest(BaseModel):
@@ -144,14 +155,40 @@ def predict_year(request: PredictionRequest):
         )
 
 
-@app.post("/predict/batch")
-def predict_batch(texts: list[str]):
+async def _read_body_capped(request: Request, limit: int) -> bytes:
+    """Read the request body, stopping with 413 as soon as it passes the limit."""
+    body = bytearray()
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > limit:
+            raise HTTPException(status_code=413, detail=f"Request body over {limit} bytes")
+    return bytes(body)
+
+
+@app.post(
+    "/predict/batch",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "array",
+                        "items": {"type": "string", "maxLength": MAX_TEXT_CHARS},
+                        "minItems": 1,
+                        "maxItems": MAX_BATCH_ITEMS,
+                    }
+                }
+            },
+        }
+    },
+)
+async def predict_batch(request: Request):
     """
-    Predict years for multiple comments.
-    
-    Args:
-        texts: List of comment texts
-    
+    Predict years for up to MAX_BATCH_ITEMS comments.
+
+    Body: a JSON list of comment texts, each at most MAX_TEXT_CHARS characters.
+
     Returns:
         List of prediction results
     """
@@ -160,9 +197,24 @@ def predict_batch(texts: list[str]):
             status_code=503,
             detail="Model not loaded"
         )
-    
+
+    body = await _read_body_capped(request, MAX_BATCH_BYTES)
     try:
-        results = predictor.predict_batch(texts)
+        texts = _batch_texts.validate_python(json.loads(body))
+    except (ValueError, ValidationError):
+        raise HTTPException(status_code=422, detail="Body must be a JSON list of strings")
+    if not texts:
+        raise HTTPException(status_code=422, detail="List cannot be empty")
+    if len(texts) > MAX_BATCH_ITEMS:
+        raise HTTPException(status_code=413, detail=f"At most {MAX_BATCH_ITEMS} texts per request")
+    if any(len(t) > MAX_TEXT_CHARS for t in texts):
+        raise HTTPException(status_code=413, detail=f"Each text must be at most {MAX_TEXT_CHARS} characters")
+    if any(not t.strip() for t in texts):
+        raise HTTPException(status_code=400, detail="Text cannot be empty")
+
+    try:
+        # Inference blocks, so run it off the event loop, as FastAPI does for plain def routes.
+        results = await run_in_threadpool(predictor.predict_batch, texts)
         return {"predictions": results}
     except Exception as e:
         raise HTTPException(

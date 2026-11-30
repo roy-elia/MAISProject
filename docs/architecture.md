@@ -23,7 +23,7 @@ How the code fits together, written from a static reading of `main` on 2026-11-3
 1. The demo polls `/api/health` until the backend is awake.
 2. It posts the text to `/api/predict` and retries while the backend is waking.
 3. The Next.js route (`frontend/app/api/predict/route.ts`) forwards it to FastAPI with a time limit and reports 502, 503 and network failures as waking.
-4. `POST /predict` runs the predictor. The API loads only the regression model and ignores `task_type`. `POST /predict/batch` also exists: it takes a list of any length and has no authentication, so one large request can tie up the free instance.
+4. `POST /predict` runs the predictor. The API loads only the regression model and ignores `task_type`. `POST /predict/batch` also exists. It has no authentication; it takes at most 10 texts of at most 5,000 characters each and caps the request body size.
 5. The predictor truncates to 256 tokens, runs one inference at a time, clips the regression output to the year range and rounds it to a year.
 
 ## Models
