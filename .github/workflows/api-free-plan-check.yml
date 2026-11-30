@@ -50,6 +50,14 @@ jobs:
               -w '  (%{time_total} s)\n'
           done
           echo "Memory peak: $(( $(systemctl show mais-api -p MemoryPeak --value) / 1048576 )) MB"
+      - name: Batch endpoint limits
+        run: |
+          curl -sf --max-time 60 -X POST http://127.0.0.1:8000/predict/batch \
+            -H 'Content-Type: application/json' -d '["lol", "Vista Aero rocks", "no cap"]' \
+            -w '  (%{time_total} s)\n'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/predict/batch \
+            -H 'Content-Type: application/json' -d '["a","a","a","a","a","a","a","a","a","a","a"]')
+          echo "11 texts -> $code"; test "$code" = 413
       - name: API log
         if: always()
         run: sudo journalctl -u mais-api --no-pager | tail -40
