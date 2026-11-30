@@ -12,14 +12,16 @@ Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from
 
 The frontend sends a comment to the backend, which runs a fine-tuned RoBERTa model and returns a predicted year. The backend runs on a free Render instance and can take a while to answer the first request after idling (cold start).
 
+Deploying: Vercel redeploys the frontend on merge. The Render API does not pick up merges automatically; use **Manual Deploy → Deploy latest commit** in Render.
+
 ## Results
 
 | Model | Task | Result |
 |---|---|---|
 | RoBERTa-base classifier | Binary: 2008-2010 vs 2020-2022 | 85.3% accuracy, 87.3% precision, 85.5% F1 |
-| RoBERTa-base regressor (used in the live demo) | Predict the exact year (2006-2024) | Test MAE 4.4 years, RMSE 5.2 (228 comments); an always-guess-2015 baseline gets MAE 4.7, RMSE 5.5 |
+| RoBERTa-base regressor (used in the live demo) | Predict the exact year (2006-2024) | Test MAE 3.1 years, RMSE 4.0 (9,500 comments from held-out months); always guessing 2015 gets MAE 4.7, RMSE 5.5. 43% of predictions land within 2 years, against 26% for the constant guess |
 
-The 85.3% figure applies only to the two-era classifier. It is not year-level accuracy. The year regressor beats the constant baseline by a modest margin (4.4 vs 4.7 years), so predictions for a single comment are rough. Final classifier settings: 3 epochs, learning rate 2e-5.
+The 85.3% figure applies only to the two-era classifier. It is not year-level accuracy. The year regressor beats the constant baseline clearly (3.1 vs 4.7 years), but predictions for a single comment are still rough. Final classifier settings: 3 epochs, learning rate 2e-5.
 
 Earlier experiments with more bins did worse: about 60% for 3 bins and about 53% for 4 bins (see `docs/` for notes).
 
@@ -27,7 +29,6 @@ Earlier experiments with more bins did worse: about 60% for 3 bins and about 53%
 
 The committed confusion matrix covers 1,000 comments (419 and 425 correct, 81 and 75 wrong), which works out to 84.4%. The 85.3% above is the figure reported by the original training run.
 
-![Regression error distribution (MAE about 4.4 years)](frontend/public/error-distribution.png)
 
 ## Architecture
 
@@ -154,7 +155,7 @@ Marco Lipari, Andrew Tomajian, James Wnek, Roy Elia.
 - Git LFS weights are only present if you run `git lfs pull`; the classifier weights are not included.
 - Reddit data is used under Reddit's own terms. The raw dataset is referenced via the torrent in `data/`; check those terms before reuse.
 - There are no automated tests. Manual checks are in `docs/testing-checklist.md`.
-- The year regressor is only modestly better than a constant baseline (MAE 4.4 vs 4.7 years), and the headline accuracy is for a two-era task.
+- The year regressor's average error is still about 3 years (MAE 3.1 against 4.7 for a constant guess), and the headline accuracy is for a two-era task.
 
 ## License
 

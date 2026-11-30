@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2025-11-26
+last_updated: 2026-11-29
 source_of_truth: local
 tags: []
 ---
@@ -35,7 +35,7 @@ Run through this list before presenting, committing, or deploying.
 
 ## Optional stretch checks
 - [ ] Run `python generate_visualizations.py` after training to refresh charts.
-- [ ] If classifier weights are missing, regression predictions land near 2016 (expected behavior) and the UI message explains the fallback.
+- [ ] If classifier weights are missing, the demo shows a single predicted year between 2006 and 2024.
 - [ ] Test dark mode via the navbar toggle.
 
 Print or bookmark this list so the whole team can verify quickly before a presentation.
