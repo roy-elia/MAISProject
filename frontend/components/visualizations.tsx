@@ -43,7 +43,7 @@ const vizCards = [
   },
   {
     title: "Error Distribution",
-    caption: "How many years off the regression predictions are (MAE ≈ 4.4).",
+    caption: "How many years off the regression predictions are.",
     file: "/error-distribution.png",
   },
   {

@@ -10,8 +10,8 @@ import { getGitHubRepoUrl } from "@/lib/config"
 // The regression model counts years from 2006 and covers 2006-2024.
 const FIRST_YEAR = 2006
 const LAST_YEAR = 2024
-// Mean absolute error on the validation split (trainer_state.json, checkpoint-684).
-const VALIDATION_MAE_YEARS = 4.3
+// Mean absolute error on 9,500 test comments from held-out months (training run of 2026-11-29).
+const TYPICAL_ERROR_YEARS = 3.1
 // Stop polling after this long and offer a manual retry.
 const WAKE_LIMIT_MS = 4 * 60 * 1000
 const POLL_INTERVAL_MS = 3000
@@ -220,7 +220,7 @@ export function Demo() {
                 </p>
                 <p className="text-6xl font-bold text-accent text-center mt-2">{prediction.predicted_year}</p>
                 <p className="text-sm text-muted-foreground text-center mt-2">
-                  Model estimate {(Math.round(estimate * 10 + 1e-6) / 10).toFixed(1)} · typical error ±{VALIDATION_MAE_YEARS} years
+                  Model estimate {(Math.round(estimate * 10 + 1e-6) / 10).toFixed(1)} · typical error ±{TYPICAL_ERROR_YEARS} years
                 </p>
 
                 <div className="mt-6" aria-hidden="true">
@@ -228,8 +228,8 @@ export function Demo() {
                     <div
                       className="absolute top-0 h-2 rounded-full bg-accent/25"
                       style={{
-                        left: `${Math.max(0, markerPercent - (VALIDATION_MAE_YEARS / (LAST_YEAR - FIRST_YEAR)) * 100)}%`,
-                        right: `${Math.max(0, 100 - markerPercent - (VALIDATION_MAE_YEARS / (LAST_YEAR - FIRST_YEAR)) * 100)}%`,
+                        left: `${Math.max(0, markerPercent - (TYPICAL_ERROR_YEARS / (LAST_YEAR - FIRST_YEAR)) * 100)}%`,
+                        right: `${Math.max(0, 100 - markerPercent - (TYPICAL_ERROR_YEARS / (LAST_YEAR - FIRST_YEAR)) * 100)}%`,
                       }}
                     />
                     <div
@@ -250,8 +250,8 @@ export function Demo() {
               <p className="text-sm text-muted-foreground mb-4">
                 <strong className="text-foreground">Note:</strong> This demo runs the regression model, which estimates
                 a single year between <strong className="text-foreground">{FIRST_YEAR}</strong> and{" "}
-                <strong className="text-foreground">{LAST_YEAR}</strong>. It was trained on a small sample, so its
-                estimates cluster in the mid-2010s. The server runs on free hosting and sleeps when idle; the first
+                <strong className="text-foreground">{LAST_YEAR}</strong>. Short comments are harder to date, and it is
+                weakest on the most recent years, so treat the year as a rough guess. The server runs on free hosting and sleeps when idle; the first
                 prediction after a quiet spell can take a minute or two.
               </p>
               <Button variant="outline" size="sm" className="gap-2 bg-transparent" asChild>
