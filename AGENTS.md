@@ -20,6 +20,7 @@ Transformer models that predict when a Reddit comment was written from its text 
 |---|---|---|
 | Project overview, quick start, results | `README.md` | Starting any task |
 | Where files go, sources of truth | `docs/INDEX.md` | Placing or finding any file |
+| Architecture | `docs/architecture.md` | Changing structure or tracing how parts connect |
 | Backend structure, API, training | `backend/README.md` | Changing `backend/` |
 | Frontend setup | `frontend/README.md` | Changing `frontend/` |
 | Dataset layout | `data/README.md` | Touching `data/` |

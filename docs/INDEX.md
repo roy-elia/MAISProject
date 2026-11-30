@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2026-11-24
+last_updated: 2026-11-30
 source_of_truth: local
 tags: [index]
 ---
@@ -16,6 +16,7 @@ Purpose: shared, durable context for roy-elia/MAISProject. Read this before plac
 | `deliverable-4-proposal.md` | Course deliverable: final demonstration proposal | Writing about project goals or the demo | roy-elia |
 | `demo-guide.md` | Step-by-step walkthrough for the live demo | Preparing a demo | roy-elia |
 | `testing-checklist.md` | Manual checklist before presenting, committing or deploying | Before presenting or deploying | roy-elia |
+| `architecture.md` | Components, data flow, state and invariants | Changing structure or tracing how parts connect | roy-elia |
 
 ## Where does X go
 | I am producing | Put it in | Owning skill | Tracked |
