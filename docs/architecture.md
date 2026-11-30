@@ -43,4 +43,4 @@ How the code fits together, written from a static reading of `main` on 2026-11-3
 - There are no automated tests; use `docs/testing-checklist.md`.
 
 ## Known drift
-`docs/testing-checklist.md` and `docs/demo-guide.md` still describe a classifier with a regression fallback; the API serves the regressor only. Parts of `docs/copy-model-files.md` and some helper scripts use older paths.
+Some page text still describes a regression fallback behind a classifier, but the API serves the regressor only. Parts of `docs/copy-model-files.md` and some helper scripts use older paths.
