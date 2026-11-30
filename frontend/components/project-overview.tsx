@@ -17,8 +17,8 @@ const highlights = [
     body: "A 2-bin RoBERTa classifier (2008-2010 vs 2020-2022) reached 85.3% accuracy in testing. The live demo runs the regression model, which estimates a single year.",
   },
   {
-    title: "Regression Fallback",
-    body: "A RoBERTa regression head predicts a concrete year across 2006-2024 when longer-range granularity is needed.",
+    title: "Regression (Live Demo)",
+    body: "A RoBERTa regression head predicts a single year across 2006-2024. It runs the live demo.",
   },
 ]
 

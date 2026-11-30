@@ -107,7 +107,7 @@ export function Methodology() {
             </div>
           </div>
 
-          {/* Regression Fallback */}
+          {/* Regression (live demo) */}
           <div className="group relative p-8 rounded-3xl bg-gradient-to-br from-background via-background to-accent/5 border border-border/50 hover:border-accent/30 transition-all hover:shadow-2xl hover:shadow-accent/10">
             <div className="absolute top-6 right-6 p-3 rounded-xl bg-accent/10 group-hover:bg-accent/20 transition-colors">
               <TrendingUp className="h-6 w-6 text-accent" />
@@ -172,8 +172,8 @@ export function Methodology() {
               calls `/predict` through its own API route.
             </p>
             <div className="space-y-2 text-sm text-muted-foreground">
-              <p>• Environment variables: `MODEL_PATH_CLASSIFICATION`, `MODEL_PATH_REGRESSION`, `NEXT_PUBLIC_API_URL`</p>
-              <p>• Graceful fallback logic so the demo never breaks even if weights are missing</p>
+              <p>• Environment variables: `MODEL_PATH_REGRESSION`, `NEXT_PUBLIC_API_URL`</p>
+              <p>• If the model weights are missing, the API returns 503 and makes no prediction</p>
               <p>• Response includes the predicted year and the model’s raw year index</p>
             </div>
           </div>

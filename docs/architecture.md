@@ -44,4 +44,4 @@ How the code fits together, written from a static reading of `main` on 2026-11-3
 - There are no automated tests; use `docs/testing-checklist.md`.
 
 ## Known drift
-The API serves the regressor only, but these still describe a regression fallback behind a classifier: the site sections `frontend/components/results.tsx`, `conclusion.tsx`, `methodology.tsx`, and `project-overview.tsx`. Parts of `docs/copy-model-files.md` and some helper scripts use older paths.
+Parts of `docs/copy-model-files.md` and some helper scripts use older paths.
