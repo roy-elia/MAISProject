@@ -174,7 +174,7 @@ export function Methodology() {
             <div className="space-y-2 text-sm text-muted-foreground">
               <p>• Environment variables: `MODEL_PATH_CLASSIFICATION`, `MODEL_PATH_REGRESSION`, `NEXT_PUBLIC_API_URL`</p>
               <p>• Graceful fallback logic so the demo never breaks even if weights are missing</p>
-              <p>• Response includes predicted bin, midpoint year, confidence, and class probabilities</p>
+              <p>• Response includes the predicted year and the model’s raw year index</p>
             </div>
           </div>
         </div>
