@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Mail } from "lucide-react"
+import { Github } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { getGitHubRepoUrl } from "@/lib/config"
 import { useState, useEffect } from "react"
@@ -46,9 +46,9 @@ export function Footer() {
               </a>
             </Button>
             <Button variant="outline" size="sm" className="gap-2 bg-transparent" asChild>
-              <a href="mailto:royelia43@gmail.com">
-                <Mail className="h-4 w-4" />
-                Email Contact
+              <a href="https://github.com/roy-elia" target="_blank" rel="noopener noreferrer">
+                <Github className="h-4 w-4" />
+                Contact on GitHub
               </a>
             </Button>
           </div>
