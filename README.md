@@ -1,4 +1,6 @@
+# Chronolex
 
+*Modeling linguistic change over time on Reddit.*
 # Modeling Linguistic Change Over Time on Reddit
 
 Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from its text alone**, with a Next.js frontend and a FastAPI backend. Team project for the McGill MAIS Machine Learning Bootcamp (Fall 2025).
@@ -43,7 +45,7 @@ The committed confusion matrix covers 1,000 comments (419 and 425 correct, 81 an
 ## Repository Layout
 
 ```
-MAISProject/
+chronolex/
 |
 |-- backend/                       Backend API and ML models
 |   |-- api/                       FastAPI server

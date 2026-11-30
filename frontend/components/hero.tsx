@@ -17,21 +17,19 @@ export function Hero() {
       <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-accent/10 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-float">
-          <Brain className="h-4 w-4 text-accent" />
-          <span className="text-sm font-medium text-accent">NLP & Machine Learning</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-6 text-balance fade-in-up">
-          <span className="text-gradient inline-block">Modeling Linguistic Change</span>
-          <br />
-          <span className="text-foreground inline-block">Over Time on Reddit</span>
+        <h1 className="mb-6 text-balance fade-in-up">
+          <span className="block text-6xl sm:text-7xl lg:text-8xl font-bold tracking-[-0.035em] text-foreground">
+            Chrono<span className="text-accent">lex</span>
+          </span>
+          <span className="mt-4 block text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] text-foreground">
+            Guess the year a Reddit comment was written
+          </span>
         </h1>
-        
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto text-balance mb-8 leading-relaxed">
-          Using transformer-based NLP models to estimate when a Reddit comment was written
-          <span className="block mt-2 text-accent font-semibold">2006 → 2024</span>
+
+        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto text-balance mb-8 leading-relaxed">
+          A RoBERTa model reads only the wording of a comment and estimates when it was posted,
+          anywhere from <span className="text-foreground font-semibold tabular-nums">2006</span> to{" "}
+          <span className="text-foreground font-semibold tabular-nums">2024</span>.
         </p>
 
         {/* Stats */}
