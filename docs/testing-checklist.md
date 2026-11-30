@@ -26,7 +26,7 @@ Run through this list before presenting, committing, or deploying.
 - [ ] Accuracy numbers read 85% / 85.3% everywhere (hero, overview, results, conclusion).
 - [ ] Methodology cards mention RoBERTa, 2-bin setup, regression fallback, and FastAPI deployment.
 - [ ] Footer displays “MAIS Machine Learning Bootcamp Fall 2025” and the McGill logo.
-- [ ] Contact link points to `royelia43@gmail.com`.
+- [ ] Contact link points to the team contact link (replace this with the current contact placeholder if it changes).
 
 ## Assets
 - [ ] `frontend/public/mcgill-logo.png` exists.

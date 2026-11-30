@@ -3,7 +3,7 @@
 
 Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from its text alone**, with a Next.js frontend and a FastAPI backend. Team project for the McGill MAIS Machine Learning Bootcamp (Fall 2025).
 
-**Live demo: https://mais-frontend-psi.vercel.app/**
+**Live demo:** https://mais-frontend-psi.vercel.app/
 
 ## Live Deployment
 
@@ -34,7 +34,7 @@ The committed confusion matrix covers 1,000 comments (419 and 425 correct, 81 an
 
 | Layer | Stack | Notes |
 |------|------|------|
-| Frontend | Next.js 14, Tailwind, shadcn/ui | `frontend/` holds the site (hero, methodology, demo, visualizations) |
+| Frontend | Next.js 16, Tailwind, shadcn/ui | `frontend/` holds the site (hero, methodology, demo, visualizations) |
 | Backend | FastAPI, Uvicorn | `backend/api/main.py` exposes `/predict`; the deployed service loads the regression model |
 | Models | Hugging Face Transformers, PyTorch | `reddit_year_model` (2-bin classifier) and `reddit_year_model_regressor` (exact year) |
 | Training | Python + PyTorch | Scripts in `backend/training/` |
@@ -53,7 +53,7 @@ MAISProject/
 |   |-- scripts/                   Utility scripts (visualizations, analysis)
 |   |-- config/                    Configuration files
 |
-|-- frontend/                      Next.js 14 site
+|-- frontend/                      Next.js 16 site
 |   |-- app/                       Pages and layout
 |   |-- components/                React components
 |   |-- public/                    Logos, favicon, visualization PNGs
@@ -65,6 +65,10 @@ MAISProject/
 ```
 
 
+
+## Data
+
+`data/sampled_comments/` holds the sampled Reddit comment CSVs used for training: 229 monthly files (2005-12 to 2024-12), about 929 MB in total (0.93 GB). They are sampled from the public Reddit dump that the torrent file in `data/` points to (see `data/README.md`). Reddit content remains subject to Reddit's terms.
 
 ## Quick Start
 
