@@ -31,7 +31,7 @@ Run through this list before presenting, committing, or deploying.
 - [ ] Favicon (`frontend/public/favicon.png`) loads in the browser tab.
 
 ## Optional stretch checks
-- [ ] Refresh charts after training with `backend/scripts/generate_visualizations.py` (see `docs/generate-visualizations.md`).
+- [ ] Refresh charts after training by following `docs/generate-visualizations.md`.
 - [ ] The demo shows a single predicted year between 2006 and 2024.
 - [ ] Test dark mode via the navbar toggle.
 

@@ -9,7 +9,7 @@ const statHighlights = [
 ]
 
 const experiments = [
-  { title: "2-bin classifier", value: "85%", comment: "Chosen for demo" },
+  { title: "2-bin classifier", value: "85%", comment: "Best in testing; not deployed" },
   { title: "3-bin classifier", value: "≈60%", comment: "Needs longer training" },
   { title: "4-bin classifier", value: "≈53%", comment: "Sparse data" },
   { title: "Regression", value: "MAE 3.1y", comment: "Runs the live demo" },

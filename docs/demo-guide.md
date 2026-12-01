@@ -50,7 +50,7 @@ Visit http://localhost:3000.
 ## 6. Troubleshooting quick hits
 | Issue | Fix |
 | --- | --- |
-| `/predict` returns 500 | Check backend logs; usually means model weights are missing or the path is incorrect. |
+| `/predict` returns 503 | The model did not load: check the backend log for missing weights or a wrong path. |
 | Frontend says the model server is still starting | Ensure FastAPI is running on port 8000 and `NEXT_PUBLIC_API_URL` is set. |
 
 You're ready to demo! Keep `docs/testing-checklist.md` nearby to verify everything before showtime.
