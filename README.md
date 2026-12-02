@@ -5,7 +5,7 @@
 
 Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from its text alone**, with a Next.js frontend and a FastAPI backend. Team project for the McGill MAIS Machine Learning Bootcamp (Fall 2025).
 
-**[▶ Try the live demo](https://mais-frontend-psi.vercel.app/)** (the first answer can take a while: the free server sleeps when idle) · [Portfolio demo](https://roy-elia.github.io/?demo=mais) · More projects: [roy-elia.github.io](https://roy-elia.github.io)
+**[▶ Try the live demo](https://mais-frontend-psi.vercel.app/)** (the first answer can take a while: the free server sleeps when idle) · [Portfolio demo](https://roy-elia.github.io/?demo=mais) · [Demo walkthrough](#live-demo) · More projects: [roy-elia.github.io](https://roy-elia.github.io)
 
 <p>
   <img src="docs/screenshots/home.jpg" alt="Chronolex home page: Guess the year a Reddit comment was written, with 85% two-era accuracy, 18 years and 2 models" width="49%">
@@ -21,6 +21,16 @@ Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from
 | **Built with** | Python, PyTorch, Hugging Face Transformers (RoBERTa), FastAPI, Next.js 16, Tailwind; hosted on Vercel and Render |
 | **Team** | Four-person team project, McGill MAIS Machine Learning Bootcamp, Fall 2025 |
 | **See it** | [Live demo](https://mais-frontend-psi.vercel.app/) (the first answer can take a while: the free server sleeps when idle) · [Portfolio demo](https://roy-elia.github.io/?demo=mais) · [Full results](#results) |
+
+## Live demo
+
+**[Open the live site](https://mais-frontend-psi.vercel.app/)** and click **Try the Demo** (or **Demo** in the menu). It sends your text to the year model running on the backend.
+
+1. **Give it a comment.** Click one of the example comments, such as "Just upgraded to Windows Vista, loving the new Aero look", or type your own and click **Predict Year**.
+2. **Wait for the server, the first time.** The model runs on free hosting and sleeps when idle, so the first prediction after a quiet spell can take a minute or two. A status line says when it is waking up; later predictions take a few seconds.
+3. **Read the result.** You get a predicted year, the model's raw estimate and a band showing its typical error (±3.1 years) on a 2006-2024 scale. Treat it as a rough guess: short comments are harder to date, and the model is weakest on the most recent years.
+
+The same model also runs inside the [portfolio demo](https://roy-elia.github.io/?demo=mais), which falls back to a small form if the site will not load there.
 
 ## Live Deployment
 
