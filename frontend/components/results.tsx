@@ -35,7 +35,7 @@ export function Results() {
         </p>
 
         <Card className="p-10 card-hover border-2 border-accent/20 hover:border-accent/40 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl opacity-60" />
+          <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl will-change-transform opacity-60" />
           <div className="space-y-8 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {statHighlights.map((stat) => (
