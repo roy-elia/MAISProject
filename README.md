@@ -12,6 +12,16 @@ Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from
   <img src="docs/screenshots/overview.jpg" alt="Chronolex overview: 2006 to 2024, 2.3M+ comments sampled, RoBERTa-base with a 2-bin classifier and a regression head" width="49%">
 </p>
 
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | A web app with fine-tuned language models that guess when a Reddit comment was written, from its wording alone |
+| **Why it is interesting** | It measures how language changes over time: 85.3% accuracy telling 2008-2010 comments from 2020-2022 ones, and a year estimate off by 3.1 years on average, against 4.7 for always guessing 2015 |
+| **Built with** | Python, PyTorch, Hugging Face Transformers (RoBERTa), FastAPI, Next.js 16, Tailwind; hosted on Vercel and Render |
+| **Team** | Four-person team project, McGill MAIS Machine Learning Bootcamp, Fall 2025 |
+| **See it** | [Live demo](https://mais-frontend-psi.vercel.app/) (the first answer can take a while: the free server sleeps when idle) · [Portfolio demo](https://roy-elia.github.io/?demo=mais) · [Full results](#results) |
+
 ## Live Deployment
 
 - Frontend (Vercel): https://mais-frontend-psi.vercel.app/
