@@ -176,7 +176,14 @@ http://localhost:3000
 Built as a team project by four members of the McGill MAIS Machine Learning Bootcamp, Fall 2025:
 Marco Lipari, Andrew Tomajian, James Wnek, Roy Elia.
 
-<!-- TODO(Roy): add a "### My role" section here describing the parts you built. -->
+### My role
+
+I built:
+
+- The NLTK text-preprocessing pipeline, with cross-validated tuning
+- The FastAPI backend that serves the year model (`backend/api/`)
+- The Next.js frontend (`frontend/`)
+- The live deployment: the site on Vercel and the API on Render
 
 ## Limitations
 
