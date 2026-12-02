@@ -39,7 +39,7 @@ export function Dataset() {
         </div>
 
         <Card className="p-10 border-2 border-accent/20 hover:border-accent/40 transition-all card-hover relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl opacity-60" />
+          <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl will-change-transform opacity-60" />
           <div className="space-y-10 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {datasetStats.map((stat) => (

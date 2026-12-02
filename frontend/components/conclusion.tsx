@@ -18,7 +18,7 @@ export function Conclusion() {
         </div>
 
         <Card className="p-10 card-hover border-2 border-accent/20 hover:border-accent/40 relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/15 transition-all duration-500" />
+          <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl will-change-transform group-hover:bg-accent/15 transition-all duration-500" />
           <div className="space-y-8 relative z-10">
             <div className="text-center space-y-4">
               <div className="inline-block p-8 rounded-2xl bg-gradient-to-br from-accent/20 via-accent/10 to-accent/5 border-2 border-accent/30 shadow-xl hover:scale-105 transition-transform">
