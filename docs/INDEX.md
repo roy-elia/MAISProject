@@ -17,6 +17,7 @@ Purpose: shared, durable context for roy-elia/MAISProject. Read this before plac
 | `demo-guide.md` | Step-by-step walkthrough for the live demo | Preparing a demo | roy-elia |
 | `testing-checklist.md` | Manual checklist before presenting, committing or deploying | Before presenting or deploying | roy-elia |
 | `architecture.md` | Components, data flow, state and invariants | Changing structure or tracing how parts connect | roy-elia |
+| `screenshots/` | README stills of the site (home, overview), taken from the portfolio demo recording | Updating the README | roy-elia |
 
 ## Where does X go
 | I am producing | Put it in | Owning skill | Tracked |

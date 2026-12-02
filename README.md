@@ -5,7 +5,12 @@
 
 Fine-tuned RoBERTa models that estimate **when a Reddit comment was written from its text alone**, with a Next.js frontend and a FastAPI backend. Team project for the McGill MAIS Machine Learning Bootcamp (Fall 2025).
 
-**Live demo:** https://mais-frontend-psi.vercel.app/
+**Live demo:** https://mais-frontend-psi.vercel.app/ · Also on [roy-elia.github.io](https://roy-elia.github.io/?demo=mais)
+
+<p>
+  <img src="docs/screenshots/home.jpg" alt="Chronolex home page: Guess the year a Reddit comment was written, with 85% two-era accuracy, 18 years and 2 models" width="49%">
+  <img src="docs/screenshots/overview.jpg" alt="Chronolex overview: 2006 to 2024, 2.3M+ comments sampled, RoBERTa-base with a 2-bin classifier and a regression head" width="49%">
+</p>
 
 ## Live Deployment
 
