@@ -130,19 +130,6 @@
 }
 
 @layer utilities {
-  /* Animated gradient background */
-  .gradient-animated {
-    background: linear-gradient(-45deg, oklch(0.65 0.22 25), oklch(0.55 0.25 25), oklch(0.6 0.2 35), oklch(0.65 0.22 25));
-    background-size: 400% 400%;
-    animation: gradient 15s ease infinite;
-  }
-
-  @keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
   /* Floating animation */
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
@@ -189,15 +176,31 @@
     50% { background-position: 100% 50%; }
   }
 
+  /* The gradient slides under a fixed window. It moves by transform, on the compositor:
+     animating background-position repainted the whole hero every frame, and with the
+     blurred circles over it WebKit drew about 12 frames a second while the page loaded. */
   .gradient-animated {
-    background: linear-gradient(-45deg, 
-      oklch(0.55 0.25 25), 
-      oklch(0.65 0.22 25), 
-      oklch(0.55 0.25 25), 
+    overflow: hidden;
+  }
+
+  .gradient-animated::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 400%;
+    background: linear-gradient(-45deg,
+      oklch(0.55 0.25 25),
+      oklch(0.65 0.22 25),
+      oklch(0.55 0.25 25),
       oklch(0.6 0.2 30)
     );
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
+    will-change: transform;
+    animation: gradient-slide 15s ease infinite;
+  }
+
+  @keyframes gradient-slide {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-75%); }
   }
 
   /* Glass morphism */
